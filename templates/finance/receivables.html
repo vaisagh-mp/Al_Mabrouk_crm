@@ -165,9 +165,13 @@
                     {% for r in page_obj %}
                     <tr>
                         <td>
-                            <a href="{% url 'fin_project_detail' r.id %}" class="fw-bold text-decoration-none" style="color: var(--bs-blue);">
+                            {% if r.project %}
+                            <a href="{% url 'fin_project_detail' r.project.id %}" class="fw-bold text-decoration-none" style="color: var(--bs-blue);">
                                 {{ r.name }}
                             </a>
+                            {% else %}
+                            <span class="fw-bold">{{ r.name }}</span>
+                            {% endif %}
                             {% if r.code %}<div class="text-muted small">#{{ r.code }}</div>{% endif %}
                         </td>
                         <td>
